@@ -32,6 +32,9 @@ b = Vector2(24, 92)
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_lq6r6"]
 
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_dr77u"]
+a = Vector2(0, -74)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iywne"]
 size = Vector2(134, 22)
 
@@ -99,6 +102,14 @@ rotation = 3.1415927
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Ceiling" unique_id=1411393062]
 shape = SubResource("WorldBoundaryShape2D_lq6r6")
+
+[node name="door" type="StaticBody2D" parent="Walls" unique_id=2114825670]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/door" unique_id=4555111]
+position = Vector2(440, 230)
+shape = SubResource("SegmentShape2D_dr77u")
+one_way_collision = true
+one_way_collision_direction = Vector2(1, 0)
 
 [node name="Launcher" parent="." unique_id=1284311169 node_paths=PackedStringArray("baller") instance=ExtResource("4_lbhrr")]
 position = Vector2(460, 620)
