@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://eo18i03tdb24" path="res://scenes/launcher.tscn" id="4_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://bjht37a66g358" path="res://scenes/killzone.tscn" id="5_iywne"]
 [ext_resource type="PackedScene" uid="uid://d0spqndgbocwk" path="res://scenes/slingshot.tscn" id="6_p57ef"]
+[ext_resource type="Script" uid="uid://c1rn7fdgypcm8" path="res://scripts/point_display.gd" id="8_gee14"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_dr77u"]
 
@@ -122,3 +123,11 @@ rotation = 0.9599311
 [node name="SlingshotR" parent="Slingshots" unique_id=1834958820 instance=ExtResource("6_p57ef")]
 position = Vector2(330, 580)
 rotation = -0.9599311
+
+[node name="Label" type="Label" parent="." unique_id=588193027]
+offset_left = 373.0
+offset_top = 18.0
+offset_right = 464.0
+offset_bottom = 49.0
+horizontal_alignment = 2
+script = ExtResource("8_gee14")

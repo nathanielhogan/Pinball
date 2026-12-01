@@ -3,7 +3,13 @@ extends RigidBody2D
 var velocity = Vector2.ZERO
 var rng = RandomNumberGenerator.new()
 
+@export var maximum_velocity: float
+
 var temp = 0
+
+
+# kinda backward dictionary
+var valuable_collision = { "Edges": 1, "Circular_Bumper": 2}
 
 ### STARTING POSITION FOR THE FIRST LEVEL
 #460, 585.0453
@@ -56,8 +62,10 @@ func _input(event):
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	if body.name in ["Edges"]:
+	#print(body.name)
+	
+	if body.name in valuable_collision:
 		
-		Global.score += 1
+		Global.score += valuable_collision[body.name]
 		print(Global.score)
 	pass # Replace with function body.

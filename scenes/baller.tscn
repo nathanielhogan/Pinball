@@ -30,6 +30,7 @@ continuous_cd = 1
 contact_monitor = true
 max_contacts_reported = 5
 script = ExtResource("1_l1hdp")
+maximum_velocity = 6500.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=501771973]
 sprite_frames = SubResource("SpriteFrames_ke0wg")
