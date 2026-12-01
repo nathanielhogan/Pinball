@@ -38,15 +38,26 @@ func max_velocity(maximum) -> void:
 		linear_velocity.x = linear_velocity.x * maximum / scalar_velocity
 		linear_velocity.y = linear_velocity.y * maximum / scalar_velocity
 
-func _on_body_entered(body: Node) -> void:
-	if body.name in ["Edges"]:
-		
-		Global.score += 1
-		print(Global.score)
-	#print(body.get_meta("Score"))
+#func _on_body_entered(body: Node) -> void:
+	#print(body.name)
+	#if body.name in ["Edges"]:
+		#
+		#Global.score += 1
+		#print(Global.score)
+	###print(body.get_meta("Score"))
 		
 func _input(event):
 	if not Global.debug:
 		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		position = event.position
+
+
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body.name in ["Edges"]:
+		
+		Global.score += 1
+		print(Global.score)
+	pass # Replace with function body.

@@ -21,6 +21,9 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_ke0wg"]
 radius = 7.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_8yy7x"]
+radius = 8.0
+
 [node name="Baller" type="RigidBody2D" unique_id=616429539]
 physics_material_override = SubResource("PhysicsMaterial_l1hdp")
 continuous_cd = 1
@@ -35,4 +38,9 @@ autoplay = "default"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=753318295]
 shape = SubResource("CircleShape2D_ke0wg")
 
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[node name="Area2D" type="Area2D" parent="." unique_id=254519883]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=478573660]
+shape = SubResource("CircleShape2D_8yy7x")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

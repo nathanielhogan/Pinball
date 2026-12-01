@@ -20,3 +20,6 @@ big pinball machine follow ball
 
 change slingshots to be triangular and have different launch velocities
 	depending on how far from the middle the ball is
+	
+	
+	ALL PHYSICS DONE IN BALL???
