@@ -1,6 +1,7 @@
 extends RigidBody2D
 
 @onready var baller: RigidBody2D = $"../Baller"
+@export var launch_force: float = 1000
 
 
 # Called when the node enters the scene tree for the first time.
@@ -22,5 +23,5 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		angle_vector = (baller.global_position - global_position).normalized()
 		#print(baller.global_position.x - global_position.x)
 		#print(baller.global_position.y - global_position.y)
-		baller.linear_velocity = baller.linear_velocity + 1000 * angle_vector
+		baller.linear_velocity = baller.linear_velocity + launch_force * angle_vector
 	pass # Replace with function body.
