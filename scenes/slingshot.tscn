@@ -28,3 +28,5 @@ metadata/_edit_lock_ = true
 scale = Vector2(1.0000001, 1)
 shape = SubResource("RectangleShape2D_u5sy4")
 debug_color = Color(0, 0.64424604, 0.2906971, 0.41960785)
+
+[connection signal="body_entered" from="Spring" to="." method="_on_spring_body_entered"]

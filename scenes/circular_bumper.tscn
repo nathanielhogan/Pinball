@@ -52,7 +52,7 @@ radius = 15.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_8yy7x"]
 radius = 16.03122
 
-[node name="Circular_Bumper" type="RigidBody2D" unique_id=650116904]
+[node name="Circular_Bumper" type="RigidBody2D" unique_id=650116904 groups=["scoreable"]]
 gravity_scale = 0.0
 freeze = true
 contact_monitor = true
