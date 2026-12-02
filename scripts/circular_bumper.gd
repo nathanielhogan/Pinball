@@ -41,4 +41,4 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		
 		animation.play("on_hit")
 		
-		# Global.score += score_amount # lowkey I like this place for score
+		Global.score += score_amount

@@ -71,7 +71,9 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 	#if area.is_in_group("scoreable"): #don't need because all areas are child nodes
 		#Global.score += area.score_amount
 		#print(area.score_amount)
-	if area.get_parent().is_in_group("scoreable"):
-		var parent = area.get_parent()
-		Global.score += parent.score_amount
-		#print(parent.score_amount)
+	#if area.get_parent().is_in_group("scoreable"):
+		#var parent = area.get_parent()
+		#Global.score += parent.score_amount
+		##print(parent.score_amount)
+	
+	pass

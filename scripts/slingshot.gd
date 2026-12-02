@@ -26,4 +26,4 @@ func _on_spring_body_entered(body: Node2D) -> void:
 		
 		ball.apply_central_impulse(direction * launch_force)
 		
-		# Global.score += score_amount
+		Global.score += score_amount
