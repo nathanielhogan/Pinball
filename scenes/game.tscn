@@ -41,7 +41,7 @@ size = Vector2(134, 22)
 [node name="Game" type="Node2D" unique_id=1324476600]
 script = ExtResource("1_lnu2h")
 
-[node name="Circular_Bumper" parent="." unique_id=650116904 node_paths=PackedStringArray("ball") instance=ExtResource("2_u5sy4")]
+[node name="Circular_Bumper" parent="." unique_id=650116904 node_paths=PackedStringArray("ball") groups=["scoreable"] instance=ExtResource("2_u5sy4")]
 position = Vector2(306, 357)
 ball = NodePath("../Baller")
 
@@ -128,11 +128,11 @@ shape = SubResource("RectangleShape2D_iywne")
 
 [node name="Slingshots" type="Node" parent="." unique_id=1364933407]
 
-[node name="SlingshotL" parent="Slingshots" unique_id=972374712 node_paths=PackedStringArray("ball") instance=ExtResource("6_p57ef")]
+[node name="SlingshotL" parent="Slingshots" unique_id=972374712 node_paths=PackedStringArray("ball") groups=["scoreable"] instance=ExtResource("6_p57ef")]
 position = Vector2(150, 580)
 ball = NodePath("../../Baller")
 
-[node name="SlingshotR" parent="Slingshots" unique_id=522497627 node_paths=PackedStringArray("ball") instance=ExtResource("6_p57ef")]
+[node name="SlingshotR" parent="Slingshots" unique_id=522497627 node_paths=PackedStringArray("ball") groups=["scoreable"] instance=ExtResource("6_p57ef")]
 position = Vector2(350, 580)
 rotation = -0.9599311
 ball = NodePath("../../Baller")

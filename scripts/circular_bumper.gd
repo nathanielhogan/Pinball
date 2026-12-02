@@ -20,6 +20,6 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		ball.linear_velocity = ball.linear_velocity + launch_force * angle_vector # use apply central impulse??
 		#ball.apply_central_impulse(launch force * angle_vector)
 		animation.play("on_hit")
-		Global.score += score_amount
-		print(Global.score)
+		# Global.score += score_amount
+		# print(Global.score)
 	pass # Replace with function body.

@@ -8,7 +8,7 @@ size = Vector2(87.5, 15)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u5sy4"]
 size = Vector2(87.5, 1.25)
 
-[node name="Slingshot" type="Node2D" unique_id=972374712]
+[node name="Slingshot" type="Node2D" unique_id=972374712 groups=["scoreable"]]
 rotation = 0.9599311
 script = ExtResource("1_d67ah")
 metadata/_edit_group_ = true

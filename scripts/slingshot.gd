@@ -22,8 +22,8 @@ func _on_body_entered(body: Node2D) -> void:
 	if body != ball:
 		return
 
-	Global.score += score_amount
-	print(Global.score)
+	# Global.score += score_amount
+	# print(Global.score)
 
 	# Slightly randomize launch direction
 	var random_launch_direction = Vector2(
