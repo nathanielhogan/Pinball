@@ -40,8 +40,19 @@ func max_velocity(maximum) -> void:
 		linear_velocity.x = linear_velocity.x * maximum / scalar_velocity
 		linear_velocity.y = linear_velocity.y * maximum / scalar_velocity
 		
+var teleport_target = null  # Vector2 or null
+
 func _input(event):
 	if not Global.debug:
 		return
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		position = event.position
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		teleport_target = get_global_mouse_position()
+		sleeping = false  # make sure the ball is awake so that it can teleport
+
+func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
+	if teleport_target != null:
+		#force ball to move to the specified spot by the physics directly
+		state.transform = Transform2D(0.0, teleport_target)
+		state.linear_velocity = Vector2.ZERO
+		state.angular_velocity = 0.0
+		teleport_target = null
