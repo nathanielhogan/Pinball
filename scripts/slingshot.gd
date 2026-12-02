@@ -1,27 +1,36 @@
-extends Area2D
+
+extends Node2D
 
 @export var launch_force: float = 670.0
-@export var min_random = .9
-@export var max_random = 1.1
+@export var min_random: float = 0.9
+@export var max_random: float = 1.1
+@export var score_amount: int = 1
+@export var ball: RigidBody2D
 
+@onready var spring: Area2D = $Spring
 
-@export var slingshot: Node2D
-
-@onready var launch_direction: Vector2 = Vector2.from_angle(slingshot.global_rotation - PI/2)
-
+@onready var launch_direction: Vector2 = Vector2.from_angle(
+	global_rotation - PI / 2
+)
 
 
 func _ready() -> void:
-	body_entered.connect(_on_body_entered)
+	spring.body_entered.connect(_on_body_entered)
+
 
 func _on_body_entered(body: Node2D) -> void:
-	if body.name == "Baller": # !make this not name based!
-		#print("hit ball!")
-		
-		
-		#slightly randomize launch direction
-		var random_launch_direciton = Vector2(randf_range(min_random, max_random), randf_range(min_random, max_random))
-		var direction = launch_direction.normalized() * random_launch_direciton
-		
-		body.apply_central_impulse(direction * launch_force)
-	pass
+	if body != ball:
+		return
+
+	Global.score += score_amount
+	print(Global.score)
+
+	# Slightly randomize launch direction
+	var random_launch_direction = Vector2(
+		randf_range(min_random, max_random),
+		randf_range(min_random, max_random)
+	)
+
+	var direction = launch_direction.normalized() * random_launch_direction
+
+	ball.apply_central_impulse(direction * launch_force)
