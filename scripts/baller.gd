@@ -1,22 +1,20 @@
 extends RigidBody2D
 
-var velocity = Vector2.ZERO
+
 var rng = RandomNumberGenerator.new()
 
 @export var maximum_velocity: float
 
-var has_launched = 0
+var has_launched: bool = false
 
 ### STARTING POSITION FOR THE FIRST LEVEL
 #460, 585.0453
 
 
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	#turn off sleeping (we want it not to be able to sleep)
+	#sleeping is on for launch functionality currently
 	can_sleep = true
-	
 	
 	pass
 
@@ -27,21 +25,21 @@ func _process(_delta: float) -> void:
 	
 	
 	#prints launch velocity
-	if(abs(linear_velocity.y) > 0 and has_launched < 1):
-		has_launched += 1
+	if(abs(linear_velocity.y) > 0 and !has_launched):
+		has_launched = true
 		print(linear_velocity)
-		#can_sleep = false
 
+
+# sets the velocity to the max if it ever excedes it
 func max_velocity(maximum) -> void:
-	
-	var scalar_velocity = sqrt(linear_velocity.x **2 + linear_velocity.y ** 2)
-	
+	# finds the current velocity using length function of vector2
+	var scalar_velocity: float = linear_velocity.length()
+	#sets velocity to the highest value we want
 	if scalar_velocity > maximum:
-		linear_velocity.x = linear_velocity.x * maximum / scalar_velocity
-		linear_velocity.y = linear_velocity.y * maximum / scalar_velocity
+		linear_velocity = linear_velocity * maximum / scalar_velocity
 
 
-
+# the position of the mouse click during debug mode
 var teleport_target = null  # Vector2 or null
 
 func _input(event):
@@ -59,7 +57,7 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 		state.angular_velocity = 0.0
 		teleport_target = null
 
-func _on_area_2d_body_entered(body: Node2D) -> void:
+func _on_area_2d_body_entered(_body: Node2D) -> void:
 	#not useful I don't think, use area for everything
 	#check for collisionobeject2d that are in the scoreable group and scores them
 	#if body.is_in_group("scoreable"):
@@ -69,7 +67,7 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	#checks for area2d and area2d parent objects in the scoreable group and scores them
-	#print(area.name)
+	
 	#if area.is_in_group("scoreable"): #don't need because all areas are child nodes
 		#Global.score += area.score_amount
 		#print(area.score_amount)

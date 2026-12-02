@@ -1,11 +1,6 @@
 extends CharacterBody2D
 
-# feels overkill/inneficient but it works
-# @onready var baller: RigidBody2D = $"../Baller"
 @export var baller: Node2D
-
-var rng = RandomNumberGenerator.new()
-var mouse_hover = false
 
 var can_move = false
 
@@ -56,17 +51,8 @@ func _input(event):
 			squish((-spring_compress * position.y / plunger_distance) + spring_offset)
 
 
-
-
-
-
-
 func _physics_process(_delta: float) -> void:
-	
 	pass
 
 func squish(amount) -> void:
 	$Spring.scale = Vector2(1, amount)
-
-
-	
