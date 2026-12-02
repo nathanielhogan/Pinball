@@ -7,7 +7,7 @@ extends Node2D
 @export var score_amount: int = 1
 @export var ball: RigidBody2D
 
-@onready var spring: Area2D = $Spring
+@onready var spring: Area2D = $Spring # make export? its just a child node
 
 @onready var launch_direction: Vector2 = Vector2.from_angle(
 	global_rotation - PI / 2
