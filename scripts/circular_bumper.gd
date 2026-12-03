@@ -15,8 +15,7 @@ extends RigidBody2D
 @export var score_amount: int = 2
 
 func _ready() -> void:
-	print(ball.name)
-	#assert(ball == null, "ball has not been set in inspector for a " + name)
+	assert(ball != null, "ball needs to be assigned in " + name)
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	

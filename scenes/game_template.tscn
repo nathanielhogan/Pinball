@@ -50,6 +50,7 @@ script = ExtResource("2_8bpdg")
 [node name="Launcher" parent="." unique_id=1284311169 node_paths=PackedStringArray("ball") instance=ExtResource("1_cm8rj")]
 position = Vector2(468, 603.585)
 ball = NodePath("../Baller")
+machine_edge = 460
 
 [node name="Baller" parent="." unique_id=616429539 instance=ExtResource("3_8bpdg")]
 position = Vector2(468, 468.58502)

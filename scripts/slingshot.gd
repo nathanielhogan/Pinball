@@ -14,7 +14,7 @@ extends Node2D
 
 
 func _ready() -> void:
-	#assert(ball == null, "ball has not been set in inspector for a " + name)
+	assert(ball != null, "ball needs to be assigned in " + name)
 	pass
 
 
