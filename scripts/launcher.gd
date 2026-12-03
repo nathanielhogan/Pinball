@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@export var baller: Node2D
+@export var ball: Node2D
 
 
 #squish variables -> only keep if reused maybe?? more obvious what each is
@@ -24,6 +24,7 @@ var click_radius = 8 # Size of the sprite.
 
 
 func _ready() -> void:
+	assert(ball == null, "ball has not been set in inspector for a " + name)
 	spring_compress = 0.8
 	plunger_start = position.y
 	plunger_end = plunger_start + 80
@@ -50,7 +51,7 @@ func _input(event):
 			squish(1) # resets the spring
 			can_move = false
 			await get_tree().create_timer(1.5).timeout
-			if(baller.position.x > machine_edge):
+			if(ball.position.x > machine_edge):
 				print("You have to hit it harder")
 				Global.reset()
 	if event is InputEventMouseMotion and dragging:

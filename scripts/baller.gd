@@ -7,6 +7,9 @@ var rng = RandomNumberGenerator.new()
 
 var has_launched: bool = false
 
+# the position of the mouse click during debug mode
+var teleport_target = null  # Vector2 or null
+
 ### STARTING POSITION FOR THE FIRST LEVEL
 #460, 585.0453
 
@@ -40,8 +43,7 @@ func max_velocity(maximum) -> void:
 		linear_velocity = linear_velocity * maximum / scalar_velocity
 
 
-# the position of the mouse click during debug mode
-var teleport_target = null  # Vector2 or null
+
 
 func _input(event):
 	if not Global.debug:
@@ -66,7 +68,7 @@ func _on_area_2d_body_entered(_body: Node2D) -> void:
 		#print(body.score_amount)
 		pass
 
-func _on_area_2d_area_entered(area: Area2D) -> void:
+func _on_area_2d_area_entered(_area: Area2D) -> void:
 	#checks for area2d and area2d parent objects in the scoreable group and scores them
 	
 	#if area.is_in_group("scoreable"): #don't need because all areas are child nodes

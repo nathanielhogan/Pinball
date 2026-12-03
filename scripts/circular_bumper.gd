@@ -14,6 +14,9 @@ extends RigidBody2D
 
 @export var score_amount: int = 2
 
+func _ready() -> void:
+	print(ball.name)
+	#assert(ball == null, "ball has not been set in inspector for a " + name)
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	
@@ -42,3 +45,4 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		animation.play("on_hit")
 		
 		Global.score += score_amount
+		
