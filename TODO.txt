@@ -13,6 +13,9 @@ multiple balls ??? ammo system ?
 
 different boards ???
 
+fix flippers to be centered and have the same hitbox
+
+OMG NAT FIX THE LAUNCHER
 
 big pinball machine follow ball
 
