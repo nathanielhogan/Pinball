@@ -2,7 +2,18 @@ extends CharacterBody2D
 
 @export var baller: Node2D
 
+
+#squish variables -> only keep if reused maybe?? more obvious what each is
+var spring_compress: float # the percentage that the spring compresses ex: 100px -> 20 px will be .8
+var plunger_start: float # the y position that the ball part of the launcher starts
+var plunger_end: float # the farthest y position that you can pull the plunger ball
+var plunger_distance: float # the distance over which the plunger is pulled down in pixels
+var spring_offset: float # plugs in start value to find b in slope form, two negatives cancel
+
 var can_move = false
+
+var machine_edge = 480 # position of the right ball, used to check if the ball left the launch area
+
 
 ### Starting position for first level
 #460, 600
@@ -10,19 +21,19 @@ var can_move = false
 var dragging = false
 var click_radius = 8 # Size of the sprite.
 
+
+
 func _ready() -> void:
+	spring_compress = 0.8
+	plunger_start = position.y
+	plunger_end = plunger_start + 80
+	plunger_distance = plunger_end - plunger_start
+	spring_offset = 1 + (spring_compress * plunger_start / plunger_distance)
+	
 	await get_tree().create_timer(.6).timeout
 	can_move = true
 
 
-#squish variables -> only keep if reused maybe?? more obvious what each is
-var spring_compress: float = 0.8 # the percentage that the spring compresses ex: 100px -> 20 px will be .8
-var plunger_start: float = 620 # the y position that the ball part of the launcher starts
-var plunger_end: float = 700 # the farthest y position that you can pull the plunger ball
-var plunger_distance: float = plunger_end - plunger_start # the distance over which the plunger is pulled down in pixels
-var spring_offset: float = 1 + (spring_compress * plunger_start / plunger_distance) # plugs in start value to find b in slope form, two negatives cancel
-
-var machine_edge = 440 # position of the right ball, used to check if the ball left the launch area
 
 func _input(event):
 	if not can_move:
