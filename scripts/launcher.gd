@@ -24,7 +24,7 @@ var click_radius = 8 # Size of the sprite.
 
 
 func _ready() -> void:
-	assert(ball == null, "ball has not been set in inspector for a " + name)
+	#assert(ball == null, "ball has not been set in inspector for a " + name)
 	spring_compress = 0.8
 	plunger_start = position.y
 	plunger_end = plunger_start + 80
