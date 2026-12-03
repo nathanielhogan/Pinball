@@ -12,7 +12,7 @@ var spring_offset: float # plugs in start value to find b in slope form, two neg
 
 var can_move = false
 
-var machine_edge = 480 # position of the right ball, used to check if the ball left the launch area
+@export var machine_edge = 480 # position of the right ball, used to check if the ball left the launch area
 
 
 ### Starting position for first level

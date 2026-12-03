@@ -43,6 +43,7 @@ shape = SubResource("CircleShape2D_ke0wg")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=478573660]
 shape = SubResource("CircleShape2D_8yy7x")
+debug_color = Color(0, 0.6492361, 0.16370001, 0.41960785)
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

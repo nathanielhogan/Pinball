@@ -27,6 +27,7 @@ func _process(_delta: float) -> void:
 	#prints launch velocity
 	if(abs(linear_velocity.y) > 0 and !has_launched):
 		has_launched = true
+		can_sleep = false
 		print(linear_velocity)
 
 

@@ -5,8 +5,8 @@ extends RigidBody2D
 @export var launch_force: float = 1000
 
 
-@export var min_random: float = 0.9    # <-- Marcel's method (kinda like cartesian coordinates)
-@export var max_random: float = 1.1    # my bigges issue is the fact you multiply the vectors
+#@export var min_random: float = 0.9    # <-- Marcel's method (kinda like cartesian coordinates)
+#@export var max_random: float = 1.1    # my bigges issue is the fact you multiply the vectors
 
 # Nat's method, kinda like polar coordinates (I know whats going on with the randomness more)
 @export var max_rotational_random:float = PI / 48 # in radians, between 0 and pi

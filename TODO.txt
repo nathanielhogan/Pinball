@@ -23,3 +23,5 @@ change slingshots to be triangular and have different launch velocities
 
 
 fix animation for round bumper
+
+make ball follow the launcher before game start
