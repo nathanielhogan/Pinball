@@ -1,0 +1,195 @@
+[gd_scene format=3 uid="uid://b4cnmkt5why0r"]
+
+[ext_resource type="Script" uid="uid://cu2xvj31cb2sl" path="res://scripts/game.gd" id="1_0pktp"]
+[ext_resource type="PackedScene" uid="uid://eo18i03tdb24" path="res://scenes/launcher.tscn" id="1_cm8rj"]
+[ext_resource type="PackedScene" uid="uid://0ui7cqb7p84e" path="res://scenes/flippers.tscn" id="2_0pktp"]
+[ext_resource type="Script" uid="uid://c1rn7fdgypcm8" path="res://scripts/point_display.gd" id="2_8bpdg"]
+[ext_resource type="PackedScene" uid="uid://d3gyjgy056oqt" path="res://scenes/baller.tscn" id="3_8bpdg"]
+[ext_resource type="PackedScene" uid="uid://bjht37a66g358" path="res://scenes/killzone.tscn" id="4_ypxmf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_blbnh"]
+size = Vector2(150, 20)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_0pktp"]
+b = Vector2(0, -720)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_46181"]
+b = Vector2(0, -620)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_8bpdg"]
+b = Vector2(0, -720)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_1wx0a"]
+b = Vector2(0, 100)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_ypxmf"]
+b = Vector2(480, 0)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_blbnh"]
+b = Vector2(165, 35.072)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_6t0mw"]
+b = Vector2(-165, 35.072)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_46181"]
+
+[sub_resource type="ConcavePolygonShape2D" id="ConcavePolygonShape2D_8bpdg"]
+segments = PackedVector2Array(0, 0, 2, 0.125, 2, 0.125, 4, 0.508, 4, 0.508, 6, 1.168, 6, 1.168, 8, 2.144, 8, 2.144, 10, 3.51, 10, 3.51, 12, 5.417)
+
+[node name="game_template" type="Node2D" unique_id=441063547]
+script = ExtResource("1_0pktp")
+
+[node name="Score label" type="Label" parent="." unique_id=1214741336]
+offset_left = 373.0
+offset_top = 18.0
+offset_right = 464.0
+offset_bottom = 49.0
+horizontal_alignment = 2
+script = ExtResource("2_8bpdg")
+
+[node name="Launcher" parent="." unique_id=1284311169 node_paths=PackedStringArray("baller") instance=ExtResource("1_cm8rj")]
+position = Vector2(468, 603.585)
+baller = NodePath("../Baller")
+
+[node name="Baller" parent="." unique_id=616429539 instance=ExtResource("3_8bpdg")]
+position = Vector2(468, 468.58502)
+
+[node name="Flippers" parent="." unique_id=950881015 instance=ExtResource("2_0pktp")]
+position = Vector2(240, 670)
+
+[node name="Killzone" parent="." unique_id=2716994 instance=ExtResource("4_ypxmf")]
+position = Vector2(240, 700)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=1325404938]
+shape = SubResource("RectangleShape2D_blbnh")
+metadata/_edit_lock_ = true
+
+[node name="Walls" type="Node2D" parent="." unique_id=160773100]
+
+[node name="outer tube" type="StaticBody2D" parent="Walls" unique_id=705472394]
+position = Vector2(476, 720)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/outer tube" unique_id=1238131155]
+shape = SubResource("SegmentShape2D_0pktp")
+metadata/_edit_lock_ = true
+
+[node name="inner tube" type="StaticBody2D" parent="Walls" unique_id=1250768257]
+position = Vector2(460, 720)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/inner tube" unique_id=692423711]
+shape = SubResource("SegmentShape2D_46181")
+metadata/_edit_lock_ = true
+
+[node name="left" type="StaticBody2D" parent="Walls" unique_id=1921450624]
+position = Vector2(20, 720)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/left" unique_id=1558400121]
+shape = SubResource("SegmentShape2D_8bpdg")
+metadata/_edit_lock_ = true
+
+[node name="abdul" type="StaticBody2D" parent="Walls" unique_id=1841569479]
+position = Vector2(460, 90)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Walls/abdul" unique_id=1208173350]
+build_mode = 1
+polygon = PackedVector2Array(16, 0, 15.987, -1, 15.948, -2, 15.884, -3, 15.793, -4, 15.676, -5, 15.532, -6, 15.361, -7, 15.161, -8, 15, -8.721, 14.933, -9, 14.676, -10, 14.388, -11, 14.068, -12, 14, -12.201, 13.715, -13, 13.328, -14, 13, -14.78, 12.903, -15, 12.44, -16, 12, -16.875, 11.935, -17, 11.384, -18, 11, -18.651, 10.785, -19, 10.132, -20, 10, -20.193, 9.42, -21, 9, -21.549, 8.639, -22, 8, -22.755, 7.782, -23, 7, -23.831, 6.833, -24, 6, -24.796, 5.774, -25, 5, -25.662, 4.578, -26, 4, -26.438, 3.201, -27, 3, -27.133, 2, -27.752, 1.564, -28, 1, -28.301, 0, -28.783, 16, -28.783)
+metadata/_edit_lock_ = true
+
+[node name="door" type="StaticBody2D" parent="Walls" unique_id=1459313227]
+position = Vector2(460, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/door" unique_id=477884122]
+shape = SubResource("SegmentShape2D_1wx0a")
+one_way_collision = true
+one_way_collision_direction = Vector2(1, 0)
+
+[node name="ceiling" type="StaticBody2D" parent="Walls" unique_id=1318296636]
+position = Vector2(0, 40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/ceiling" unique_id=1749993597]
+shape = SubResource("SegmentShape2D_ypxmf")
+metadata/_edit_lock_ = true
+
+[node name="left floor" type="StaticBody2D" parent="Walls" unique_id=1388086201]
+position = Vector2(20, 631.2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/left floor" unique_id=1069102684]
+shape = SubResource("SegmentShape2D_blbnh")
+metadata/_edit_lock_ = true
+
+[node name="right floor" type="StaticBody2D" parent="Walls" unique_id=124248935]
+position = Vector2(460, 631.2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/right floor" unique_id=1977541054]
+shape = SubResource("SegmentShape2D_6t0mw")
+metadata/_edit_lock_ = true
+
+[node name="World boundaries" type="Node2D" parent="." unique_id=1104147893]
+position = Vector2(240, 360)
+
+[node name="top" type="StaticBody2D" parent="World boundaries" unique_id=1572087326]
+position = Vector2(0, -360)
+rotation = 3.1415927
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World boundaries/top" unique_id=481258540]
+shape = SubResource("WorldBoundaryShape2D_46181")
+metadata/_edit_lock_ = true
+
+[node name="left" type="StaticBody2D" parent="World boundaries" unique_id=1855903490]
+position = Vector2(-240, 0)
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World boundaries/left" unique_id=301962428]
+shape = SubResource("WorldBoundaryShape2D_46181")
+metadata/_edit_lock_ = true
+
+[node name="right" type="StaticBody2D" parent="World boundaries" unique_id=1567380649]
+position = Vector2(240, 0)
+rotation = 4.712389
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World boundaries/right" unique_id=54003194]
+shape = SubResource("WorldBoundaryShape2D_46181")
+metadata/_edit_lock_ = true
+
+[node name="bottom" type="StaticBody2D" parent="World boundaries" unique_id=1996129920]
+position = Vector2(0, 360)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World boundaries/bottom" unique_id=576876974]
+shape = SubResource("WorldBoundaryShape2D_46181")
+metadata/_edit_lock_ = true
+
+[node name="Unused stuff" type="Label" parent="." unique_id=1455648698]
+offset_left = -296.0
+offset_top = 63.0
+offset_right = -196.0
+offset_bottom = 86.0
+text = "Unused stuff"
+
+[node name="semicircle" type="StaticBody2D" parent="Unused stuff" unique_id=1232198042]
+position = Vector2(62, 49)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Unused stuff/semicircle" unique_id=130208350]
+position = Vector2(16, 16)
+rotation = -1.5707964
+scale = Vector2(1, -1)
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Unused stuff/semicircle/StaticBody2D" unique_id=1001282409]
+shape = SubResource("ConcavePolygonShape2D_8bpdg")
+one_way_collision_direction = Vector2(1, 0)
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Unused stuff/semicircle" unique_id=1669559579]
+shape = SubResource("ConcavePolygonShape2D_8bpdg")
+one_way_collision_direction = Vector2(1, 0)
+metadata/_edit_lock_ = true
+
+[node name="abdul2" type="StaticBody2D" parent="Unused stuff" unique_id=2071740767]
+position = Vector2(46, 70)
+rotation = -1.5707964
+scale = Vector2(2, -3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Unused stuff/abdul2" unique_id=583856219]
+shape = SubResource("ConcavePolygonShape2D_8bpdg")
+one_way_collision_direction = Vector2(1, 0)
+metadata/_edit_lock_ = true
