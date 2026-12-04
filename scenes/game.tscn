@@ -47,10 +47,12 @@ position = Vector2(460, 485.045)
 [node name="Circular_Bumper" parent="." unique_id=650116904 node_paths=PackedStringArray("ball") instance=ExtResource("2_u5sy4")]
 position = Vector2(310, 367)
 ball = NodePath("../Baller")
+launch_force = 500.0
 
 [node name="Circular_Bumper2" parent="." unique_id=15117516 node_paths=PackedStringArray("ball") instance=ExtResource("2_u5sy4")]
 position = Vector2(170, 367)
 ball = NodePath("../Baller")
+launch_force = 500.0
 
 [node name="Walls" type="Node" parent="." unique_id=1916382964]
 

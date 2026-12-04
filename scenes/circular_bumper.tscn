@@ -52,12 +52,13 @@ radius = 15.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_8yy7x"]
 radius = 16.03122
 
-[node name="Circular_Bumper" type="RigidBody2D" unique_id=650116904 groups=["scoreable"]]
+[node name="Circular_Bumper" type="RigidBody2D" unique_id=650116904 node_paths=PackedStringArray("hit_area") groups=["scoreable"]]
 gravity_scale = 0.0
 freeze = true
 contact_monitor = true
 max_contacts_reported = 10
 script = ExtResource("1_0qlsf")
+hit_area = NodePath("Area2D")
 metadata/_edit_group_ = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1799511635]
