@@ -1,3 +1,4 @@
+class_name Baller
 extends RigidBody2D
 
 
@@ -12,6 +13,7 @@ var teleport_target = null  # Vector2 or null
 
 ### STARTING POSITION FOR THE FIRST LEVEL
 #460, 585.0453
+@onready var spawn_point: Vector2 = global_position  # where the ball is when game starts
 
 
 
@@ -80,3 +82,11 @@ func _on_area_2d_area_entered(_area: Area2D) -> void:
 		##print(parent.score_amount)
 	
 	pass
+
+func respawn() -> void:
+	teleport_target = spawn_point + Vector2(0, -20) 
+	self.linear_velocity = Vector2.ZERO
+	can_sleep = true
+	sleeping = true
+	has_launched = false
+	

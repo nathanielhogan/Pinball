@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bvqqk5pvvimln"]
 
-[ext_resource type="Script" uid="uid://cu2xvj31cb2sl" path="res://scripts/game.gd" id="1_lnu2h"]
+[ext_resource type="Script" uid="uid://wp4gxxo33ujd" path="res://scripts/gamemanager.gd" id="1_gee14"]
 [ext_resource type="PackedScene" uid="uid://d3gyjgy056oqt" path="res://scenes/baller.tscn" id="1_uwrxv"]
 [ext_resource type="PackedScene" uid="uid://bybk8bnu856g5" path="res://scenes/circular_bumper.tscn" id="2_u5sy4"]
 [ext_resource type="PackedScene" uid="uid://0ui7cqb7p84e" path="res://scenes/flippers.tscn" id="2_yqjtg"]
@@ -38,8 +38,10 @@ a = Vector2(0, -74)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iywne"]
 size = Vector2(134, 22)
 
-[node name="Game" type="Node2D" unique_id=1324476600]
-script = ExtResource("1_lnu2h")
+[node name="Game" type="Node2D" unique_id=1324476600 node_paths=PackedStringArray("ball", "launcher")]
+script = ExtResource("1_gee14")
+ball = NodePath("Baller")
+launcher = NodePath("Launcher")
 
 [node name="Baller" parent="." unique_id=616429539 instance=ExtResource("1_uwrxv")]
 position = Vector2(460, 485.045)
@@ -126,8 +128,9 @@ machine_edge = 440
 [node name="Flippers" parent="." unique_id=950881015 instance=ExtResource("2_yqjtg")]
 position = Vector2(240, 660)
 
-[node name="Killzone" parent="." unique_id=2716994 instance=ExtResource("5_iywne")]
+[node name="Killzone" parent="." unique_id=2716994 node_paths=PackedStringArray("manager") instance=ExtResource("5_iywne")]
 position = Vector2(240, 690)
+manager = NodePath("..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=1885084741]
 position = Vector2(0, 1)

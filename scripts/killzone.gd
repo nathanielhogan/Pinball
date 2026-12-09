@@ -1,6 +1,7 @@
 extends Area2D
 
 @onready var timer: Timer = $Timer
+@export var manager: gamemanager
 
 
 func _on_body_entered(_body: Node2D) -> void:
@@ -9,4 +10,4 @@ func _on_body_entered(_body: Node2D) -> void:
 
 
 func _on_timer_timeout() -> void:
-	Global.reset()
+	manager.lose_ball()

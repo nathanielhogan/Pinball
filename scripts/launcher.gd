@@ -1,3 +1,4 @@
+class_name Launcher
 extends CharacterBody2D
 
 @export var ball: Node2D
@@ -53,7 +54,7 @@ func _input(event):
 			await get_tree().create_timer(1.5).timeout
 			if(ball.position.x > machine_edge):
 				print("You have to hit it harder")
-				Global.reset()
+				can_move = true
 	if event is InputEventMouseMotion and dragging:
 		# While dragging, move the sprite with the mouse.
 		if event.position.y > plunger_start and event.position.y < plunger_end:
@@ -68,3 +69,7 @@ func _physics_process(_delta: float) -> void:
 
 func squish(amount) -> void:
 	$Spring.scale = Vector2(1, amount)
+
+func reset_launcher() -> void:
+	position.y = plunger_start
+	can_move = true
